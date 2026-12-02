@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4e89'/><text x='16' y='21' font-size='13' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>SI</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="layout">
+    <!-- ============ Sidebar navigation ============ -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">SIS</span>
+            <div>
+                <h1>Student Information System</h1>
+                <p>ISUFST San Enrique Campus</p>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+            <p class="nav-heading">Records</p>
+            <button class="tab is-active" data-resource="students" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.6.2 4.6 2 5.3 5.3"/></svg>
+                <span>Students</span>
+                <span id="nav-count-students" class="nav-count"></span>
+            </button>
+            <button class="tab" data-resource="subjects">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                <span>Subjects</span>
+                <span id="nav-count-subjects" class="nav-count"></span>
+            </button>
+            <button class="tab" data-resource="programs">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+                <span>Programs</span>
+                <span id="nav-count-programs" class="nav-count"></span>
+            </button>
+            <button class="tab" data-resource="departments">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/><path d="M9 11h.01M15 11h.01"/></svg>
+                <span>Departments</span>
+                <span id="nav-count-departments" class="nav-count"></span>
+            </button>
+        </nav>
+
+        <nav class="side-nav" aria-label="Browse by department">
+            <p class="nav-heading">Browse by department</p>
+            <div id="dept-nav" class="dept-nav"></div>
+        </nav>
+
+        <footer class="sidebar-foot">
+            <span>Advanced Database</span>
+            <span>Final Practical Activity</span>
+        </footer>
+    </aside>
+    <div id="nav-backdrop" class="nav-backdrop" hidden></div>
+
+    <div class="main-area">
+        <header class="topbar">
+            <button id="btn-menu" class="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <div class="crumbs">
+                <span class="muted">Student Information System</span>
+                <span class="crumb-sep" aria-hidden="true">/</span>
+                <span id="crumb-dept" class="crumb-dept" hidden></span>
+                <strong id="crumb">Students</strong>
+            </div>
+            <span id="today" class="topbar-date muted"></span>
+        </header>
+
+    <main class="container">
+        <section id="stats" class="stats" aria-label="Student summary" hidden></section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <div>
+                    <h2 id="section-title">Students</h2>
+                    <p id="record-count" class="muted">Loading…</p>
+                </div>
+                <div id="scope-chip" class="scope-chip" hidden>
+                    <span id="scope-text"></span>
+                    <button type="button" id="btn-scope-clear" class="scope-clear" aria-label="Show all departments">&times;</button>
+                </div>
+                <button id="btn-add" class="btn btn-primary">+ Add student</button>
+            </div>
+
+            <div class="toolbar">
+                <input id="search" type="search" class="input" placeholder="Search by name…" aria-label="Search">
+                <div id="filters" class="filters"></div>
+                <button id="btn-clear" class="btn btn-ghost">Clear</button>
+                <button id="btn-export" class="btn btn-ghost" title="Download the records shown as a CSV file">Export CSV</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+                <div id="empty-state" class="empty" hidden></div>
+                <div id="loading" class="loading" hidden>Loading records…</div>
+            </div>
+
+            <nav id="pager" class="pager" aria-label="Pages" hidden>
+                <span id="pager-info" class="muted"></span>
+                <div class="pager-buttons">
+                    <button id="btn-prev" class="btn btn-sm btn-ghost">&lsaquo; Previous</button>
+                    <span id="pager-page" class="pager-page"></span>
+                    <button id="btn-next" class="btn btn-sm btn-ghost">Next &rsaquo;</button>
+                </div>
+            </nav>
+        </section>
+    </main>
+    </div>
+    </div>
+
+    <!-- Create / Edit form -->
+    <dialog id="form-dialog" class="dialog">
+        <form id="record-form" novalidate>
+            <header class="dialog-head">
+                <h3 id="form-title">Add student</h3>
+                <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+            </header>
+            <div id="form-fields" class="form-grid"></div>
+            <p id="form-error" class="form-error" hidden></p>
+            <footer class="dialog-foot">
+                <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+                <button type="submit" id="btn-save" class="btn btn-primary">Save</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- Single record view -->
+    <dialog id="view-dialog" class="dialog">
+        <header class="dialog-head">
+            <h3 id="view-title">Details</h3>
+            <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+        </header>
+        <dl id="view-body" class="details"></dl>
+        <footer class="dialog-foot">
+            <button type="button" class="btn btn-ghost" data-close>Close</button>
+            <button type="button" id="btn-view-edit" class="btn btn-primary">Edit</button>
+        </footer>
+    </dialog>
+
+    <!-- Delete confirmation -->
+    <dialog id="confirm-dialog" class="dialog dialog-sm">
+        <header class="dialog-head">
+            <h3>Delete record?</h3>
+        </header>
+        <p id="confirm-text" class="confirm-text"></p>
+        <footer class="dialog-foot">
+            <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+            <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete</button>
+        </footer>
+    </dialog>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
