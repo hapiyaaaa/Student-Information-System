@@ -34,12 +34,12 @@ student-info-system/
 │       ├── extras.js    # summary cards, sorting, CSV export
 │       └── app.js       # main controller (CRUD flow)
 ├── templates/index.html
-├── schema.sql           # tables, foreign keys, RLS, grants, sample data
-├── requirements.txt
 ├── .env.example
+├── requirements.txt
+├── run.bat              # Windows: start the server
 ├── run.py
-├── setup.bat            # Windows: one-time install
-└── run.bat              # Windows: start the server
+└──  setup.bat            # Windows: one-time install
+ 
 ```
 
 ## Database design (4 linked tables)
